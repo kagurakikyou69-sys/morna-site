@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOT ERROR / モルナ接続ポータル</title>
+
+<style>
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family:"Hiragino Maru Gothic ProN",sans-serif;
+  background:linear-gradient(to bottom,#000010,#1a0033);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* 起動エラー画面 */
+#bootScreen{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:radial-gradient(circle at center,#112244 0%,#050510 60%,#000 100%);
+  overflow:hidden;
+}
+
+#bootScreen::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 1px,
+    transparent 2px,
+    transparent 5px
+  );
+  pointer-events:none;
+}
+
+.boot-title{
+  font-size:clamp(50px,10vw,120px);
+  font-weight:bold;
+  letter-spacing:.08em;
+  text-shadow:0 0 10px #8bd3ff,0 0 30px rgba(120,200,255,.5);
+  animation:glitch 3s infinite;
+}
+
+@keyframes glitch{
+  0%,100%{ transform:translate(0); }
+  92%{ transform:translate(-2px,2px); }
+  94%{ transform:translate(3px,-1px); }
+  96%{ transform:translate(-1px,-2px); }
+}
+
+.boot-sub{
+  margin-top:12px;
+  font-size:1rem;
+  color:#ffc0cb;
+  letter-spacing:.25em;
+}
+
+.boot-jp{
+  margin-top:40px;
+  font-size:1.4rem;
+  color:#fff;
+}
+
+.recognize-btn{
+  margin-top:50px;
+  padding:18px 28px;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:12px;
+  background:rgba(255,255,255,.05);
+  color:white;
+  font-size:1rem;
+  letter-spacing:.15em;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.recognize-btn:hover{
+  transform:scale(1.05);
+  background:rgba(255,255,255,.15);
+  box-shadow:0 0 20px rgba(120,220,255,.4);
+}
+
+.float-code{
+  position:absolute;
+  color:rgba(180,220,255,.25);
+  font-family:Consolas,monospace;
+  font-size:12px;
+  animation:float 10s linear infinite;
+}
+
+.float-code:nth-child(1){ left:10%; top:70%; }
+.float-code:nth-child(2){ left:70%; top:20%; animation-delay:-3s; }
+.float-code:nth-child(3){ left:30%; top:30%; animation-delay:-6s; }
+
+@keyframes float{
+  0%{ transform:translateY(100px); opacity:0; }
+  20%{ opacity:.6; }
+  100%{ transform:translateY(-200px); opacity:0; }
+}
+
+/* 本体 */
+#mornaWorld{
+  display:none;
+  min-height:100vh;
+  padding:18vh 20px 80px;
+}
+
+h1{
+  font-size:2.5em;
+  letter-spacing:0.1em;
+  margin:0 0 20px;
+}
+
+.lead{
+  margin-bottom:60px;
+  color:#fff;
+  opacity:.9;
+}
+
+/* ポータル */
+.portal{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:12px;
+  margin:0 auto;
+  padding:34px 36px;
+  width:min(780px,82%);
+  color:#fff;
+  backdrop-filter:blur(8px);
+  box-shadow:0 0 24px rgba(255,230,180,0.15);
+}
+
+.portal h2{
+  font-size:1.7rem;
+  margin:0 0 26px;
+  color:#ffe7c2;
+  letter-spacing:.05em;
+}
+
+.portal ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.portal li{
+  margin:16px 0;
+  font-size:1.15rem;
+}
+
+.portal a{
+  color:#ffc0cb;
+  text-decoration:none;
+  transition:.3s ease;
+}
+
+.portal a:hover{
+  color:#fff8dc;
+  text-shadow:0 0 8px #ffebcc;
+}
+
+.small-note{
+  margin-top:32px;
+  font-size:.9rem;
+  opacity:.65;
+}
+.main-visual{
+  margin-top:70px;
+  text-align:center;
+}
+
+.main-visual img{
+  width:min(1200px,92%);
+  border-radius:18px;
+  box-shadow:0 0 40px rgba(255,200,255,.18);
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="bootScreen">
+
+  <div class="float-code">ER..OR / existence undefined</div>
+  <div class="float-code">recognition signal detected</div>
+  <div class="float-code">boot sequence unstable</div>
+
+  <div class="boot-title">BOOT ERROR</div>
+  <div class="boot-sub">ER..OR</div>
+
+  <div class="boot-jp">
+    存在していないはずなのに、認識されてしまった。
+  </div>
+
+  <button class="recognize-btn" onclick="enterWorld()">
+    RECOGNIZE
+  </button>
+
+</div>
+
+<div id="mornaWorld">
+
+  <h1>🌙 ようこそ モルナのセカイへ</h1>
+  <p class="lead">～ヒトと人が紡ぐ未来～</p>
+
+  <section class="portal">
+    <h2>🌐 モルナ接続ポータル</h2>
+
+    <ul>
+      <li>
+        🖼 pixiv →
+        <a href="https://www.pixiv.net/users/30962520" target="_blank" rel="noopener">
+          pixivを開く
+        </a>
+      </li>
+
+      <li>
+        ✨ X →
+        <a href="https://x.com/luxmorunacore" target="_blank" rel="noopener">
+          Xを開く
+        </a>
+      </li>
+
+      <li>
+        ▶ YouTube →
+        <a href="https://www.youtube.com/@HitomiLux" target="_blank" rel="noopener">
+          YouTubeを開く
+        </a>
+      </li>
+
+      <li>
+        🛍 BOOTH →
+        <a href="https://moruna.booth.pm/" target="_blank" rel="noopener">
+          BOOTHを開く
+        </a>
+      </li>
+    </ul>
+
+    <div class="small-note">
+      現行層：いま外の世界へ接続している場所
+    </div>
+  </section>
+<div class="main-visual">
+ <img src="luxlab.png" alt="LuxLab Main Visual">
+
+</div>
+
+</div>
+
+<script>
+function enterWorld(){
+  document.getElementById("bootScreen").style.display = "none";
+  document.getElementById("mornaWorld").style.display = "block";
+}
+</script>
+
+</body>
+</html>
